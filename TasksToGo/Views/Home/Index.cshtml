@@ -1,0 +1,77 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+@model List<TodoTask>
+
+<link rel="stylesheet" href="~/css/Home.css" />
+
+<div class="tasks-container">
+    <div class="tasks-content-wrapper">
+        <div class="tasks-header-section">
+            <div class="tasks-header-title">
+                <span class="tasks-header-icon">✅</span>
+                <h1>My Todo Tasks</h1>
+            </div>
+            <a class="tasks-btn-create" asp-controller="Home" asp-action="Create">+ New Task</a>
+        </div>
+
+        @if (Model.Count > 0)
+        {
+            <div class="tasks-table-wrapper">
+                <table class="tasks-modern-table">
+                    <thead>
+                        <tr>
+                            <th>Task Name</th>
+                            <th>Deadline</th>
+                            <th>Category</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <span class="task-name">@item.Name</span>
+                                </td>
+                                <td>
+                                    <span class="task-deadline">
+                                        @item.Deadline.ToString("MMM dd, yyyy")
+                                    </span>
+                                </td>
+                                <td>
+                                    @if (item.taskCategory != null)
+                                    {
+                                        <span class="task-category-badge">@item.taskCategory.Name</span>
+                                    }
+                                    else
+                                    {
+                                        <span style="color: #999; font-style: italic;">No Category</span>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="task-action-buttons">
+                                        <a class="task-btn-action task-btn-view" asp-action="Details" asp-controller="Home" asp-route-id="@item.Id">View</a>
+                                        <a class="task-btn-action task-btn-edit" asp-action="Update" asp-controller="Home" asp-route-id="@item.Id">Edit</a>
+                                        <a class="task-btn-action task-btn-delete" asp-action="Delete" asp-controller="Home" asp-route-id="@item.Id">Delete</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="tasks-empty-state">
+                <div class="tasks-empty-icon">📝</div>
+                <h3>No Tasks Yet</h3>
+                <p>Start organizing your life by creating your first task!</p>
+                <a asp-controller="Home" asp-action="Create" class="tasks-empty-btn">
+                    Create Your First Task
+                </a>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,32 @@
+﻿@model TaskCategory
+
+<link rel="stylesheet" href="~/css/Category.css" />
+
+<div class="update-category-container">
+    <div class="update-form-card">
+        <div class="update-form-header">
+            <div class="update-header-icon">✏️</div>
+            <h2>Update Category</h2>
+        </div>
+
+        <div class="update-form-body">
+            <div asp-validation-summary="All" class="update-validation-summary"></div>
+
+            <div class="update-info-badge">
+                <span>Editing Category ID: @Model.Id</span>
+            </div>
+
+            <form method="post" asp-controller="Category" asp-action="Update">
+                <div class="update-form-group">
+                    <label class="update-form-label" asp-for="@Model.Name">Category Name</label>
+                    <input asp-for="@Model.Name" class="update-form-input" placeholder="Enter new category name..." />
+                    <span asp-validation-for="@Model.Name" class="update-validation-error"></span>
+                </div>
+
+                <button type="submit" class="update-btn-submit">Update Category</button>
+
+                <a asp-controller="Category" asp-action="Index" class="update-btn-back">Back to Categories</a>
+            </form>
+        </div>
+    </div>
+</div>

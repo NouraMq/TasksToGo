@@ -1,0 +1,71 @@
+﻿@model List<TaskCategory>
+
+<link rel="stylesheet" href="~/css/Category.css" />
+
+<div class="categories-container">
+    <div class="content-wrapper">
+        <div class="header-section">
+            <h3>All Categories</h3>
+            <a class="btn-create" asp-controller="Category" asp-action="Create">+ Create Category</a>
+        </div>
+
+        @if (Model.Count > 0)
+        {
+            <div class="table-wrapper">
+                <table class="modern-table">
+                    <thead>
+                        <tr>
+                            <th>Category ID</th>
+                            <th>Category Name</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td><span class="badge-id">@item.Id</span></td>
+                                <td><span class="category-name">@item.Name</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <a class="btn-action btn-view" asp-controller="Category" asp-action="Detail" asp-route-Id="@item.Id">View</a>
+                                        <a class="btn-action btn-edit" asp-controller="Category" asp-action="Update" asp-route-Id="@item.Id">Edit</a>
+                                        <button type="button" class="btn-action btn-delete" data-bs-toggle="modal" data-bs-target="#deleteModal-@item.Id">
+                                            Delete
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Modal -->
+                            <div class="modal fade" id="deleteModal-@item.Id" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="deleteModalLabel-@item.Id" aria-hidden="true">
+                                <div class="modal-dialog modal-dialog-centered">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h1 class="modal-title fs-5" id="deleteModalLabel-@item.Id">Confirm Deletion</h1>
+                                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            Are you sure you want to delete <strong>@item.Name</strong> category? This action cannot be undone.
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                            <a type="button" class="btn btn-danger" asp-controller="Category" asp-action="Delete" asp-route-Id="@item.Id">Yes, Delete</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="empty-state">
+                <h3>📋 No Categories Yet</h3>
+                <p>Click the "Create Category" button above to get started!</p>
+            </div>
+        }
+    </div>
+</div>

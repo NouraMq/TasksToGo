@@ -1,0 +1,65 @@
+﻿@model TaskCategory
+
+<link rel="stylesheet" href="~/css/Category.css" />
+
+@if (Model is not null)
+{
+    <div class="detail-category-container">
+        <div class="detail-card">
+            <div class="detail-header">
+                <div class="detail-header-icon">📂</div>
+                <h3>@Model.Name</h3>
+            </div>
+
+            <div class="detail-body">
+                <div class="detail-info-grid">
+                    <div class="detail-info-item">
+                        <div class="detail-info-label">Category ID</div>
+                        <div class="detail-info-value">#@Model.Id</div>
+                    </div>
+
+                    <div class="detail-info-item">
+                        <div class="detail-info-label">Category Name</div>
+                        <div class="detail-info-value">@Model.Name</div>
+                        <span class="detail-badge">Active</span>
+                    </div>
+
+                    <div class="detail-info-item">
+                        <div class="detail-info-label">Created At</div>
+                        <div class="detail-info-date">
+                            @Model.CreatedAt.ToString("MMMM dd, yyyy")
+                        </div>
+                        <div style="color: #6c757d; font-size: 0.9rem; margin-top: 5px;">
+                            @Model.CreatedAt.ToString("hh:mm tt")
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-actions">
+                    <a asp-controller="Category" asp-action="Index" class="detail-btn detail-btn-back">
+                        ← Back to List
+                    </a>
+                    <a asp-controller="Category" asp-action="Update" asp-route-Id="@Model.Id" class="detail-btn detail-btn-edit">
+                        ✏️ Edit
+                    </a>
+                    <a asp-controller="Category" asp-action="Delete" asp-route-Id="@Model.Id" class="detail-btn detail-btn-delete">
+                        🗑️ Delete
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="not-found-container">
+        <div class="not-found-card">
+            <div class="not-found-icon">🔍</div>
+            <h3>No Category Found</h3>
+            <p>The category you're looking for doesn't exist or has been removed.</p>
+            <a asp-controller="Category" asp-action="Index" class="not-found-btn">
+                Return to Categories
+            </a>
+        </div>
+    </div>
+}

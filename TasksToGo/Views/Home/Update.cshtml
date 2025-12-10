@@ -1,0 +1,61 @@
+﻿@model TodoTask
+
+<link rel="stylesheet" href="~/css/Home.css" />
+
+<div class="update-task-container">
+    <div class="update-task-card">
+        <div class="update-task-header">
+            <div class="update-task-header-icon">✏️</div>
+            <h2>Update Task</h2>
+        </div>
+
+        <div class="update-task-body">
+            <div class="update-task-info-badge">
+                Editing Task ID: @Model.Id
+            </div>
+
+            <div class="update-task-meta-info">
+                Make changes to update your task details
+            </div>
+
+            <form method="post" asp-controller="Home" asp-action="Update">
+                <div asp-validation-summary="All" class="update-task-validation-summary"></div>
+
+                <input type="hidden" asp-for="Id" />
+
+                <div class="update-task-form-group">
+                    <label asp-for="Name" class="update-task-label">Task Name</label>
+                    <input asp-for="Name" class="update-task-input" placeholder="Enter task name..." />
+                    <span asp-validation-for="Name" class="update-task-validation-error"></span>
+                </div>
+
+                <div class="update-task-form-group">
+                    <label asp-for="Description" class="update-task-label">Description</label>
+                    <textarea asp-for="Description" class="update-task-input update-task-textarea" placeholder="Describe your task in detail..." rows="4"></textarea>
+                    <span asp-validation-for="Description" class="update-task-validation-error"></span>
+                    <span class="update-task-helper-text">Provide a clear description of what needs to be done</span>
+                </div>
+
+                <div class="update-task-form-group">
+                    <label asp-for="Deadline" class="update-task-label">Deadline</label>
+                    <input asp-for="Deadline" type="datetime-local" class="update-task-input" />
+                    <span asp-validation-for="Deadline" class="update-task-validation-error"></span>
+                    <span class="update-task-helper-text">Update when this task should be completed</span>
+                </div>
+
+                <div class="update-task-form-group">
+                    <label asp-for="TaskCategoryId" class="update-task-label">Category</label>
+                    <select asp-for="TaskCategoryId" asp-items="ViewBag.CategoriesList" class="update-task-select">
+                        <option value="">-- Select a Category --</option>
+                    </select>
+                    <span asp-validation-for="TaskCategoryId" class="update-task-validation-error"></span>
+                    <span class="update-task-helper-text">Change the category to reorganize your task</span>
+                </div>
+
+                <button type="submit" class="update-task-btn-submit">💾 Update Task</button>
+
+                <a asp-controller="Home" asp-action="Index" class="update-task-btn-back">Back to Tasks</a>
+            </form>
+        </div>
+    </div>
+</div>

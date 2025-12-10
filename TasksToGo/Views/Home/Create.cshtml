@@ -1,0 +1,51 @@
+﻿@model TodoTask
+
+<link rel="stylesheet" href="~/css/Home.css" />
+
+<div class="create-task-container">
+    <div class="create-task-card">
+        <div class="create-task-header">
+            <div class="create-task-header-icon">📝</div>
+            <h2>Create New Task</h2>
+        </div>
+
+        <div class="create-task-body">
+            <form method="post" asp-controller="Home" asp-action="Create">
+                <div asp-validation-summary="All" class="create-task-validation-summary"></div>
+
+                <div class="create-task-form-group">
+                    <label asp-for="Name" class="create-task-label">Task Name</label>
+                    <input asp-for="Name" class="create-task-input" placeholder="Enter task name..." />
+                    <span asp-validation-for="Name" class="create-task-validation-error"></span>
+                </div>
+
+                <div class="create-task-form-group">
+                    <label asp-for="Description" class="create-task-label">Description</label>
+                    <textarea asp-for="Description" class="create-task-input create-task-textarea" placeholder="Describe your task in detail..." rows="4"></textarea>
+                    <span asp-validation-for="Description" class="create-task-validation-error"></span>
+                    <span class="create-task-helper-text">Provide a clear description of what needs to be done</span>
+                </div>
+
+                <div class="create-task-form-group">
+                    <label asp-for="Deadline" class="create-task-label">Deadline</label>
+                    <input asp-for="Deadline" type="datetime-local" class="create-task-input" />
+                    <span asp-validation-for="Deadline" class="create-task-validation-error"></span>
+                    <span class="create-task-helper-text">Set when this task should be completed</span>
+                </div>
+
+                <div class="create-task-form-group">
+                    <label asp-for="TaskCategoryId" class="create-task-label">Category</label>
+                    <select asp-for="TaskCategoryId" asp-items="ViewBag.CategoriesList" class="create-task-select">
+                        <option value="">-- Select a Category --</option>
+                    </select>
+                    <span asp-validation-for="TaskCategoryId" class="create-task-validation-error"></span>
+                    <span class="create-task-helper-text">Organize your task by selecting a category</span>
+                </div>
+
+                <button type="submit" class="create-task-btn-submit">✅ Create Task</button>
+
+                <a asp-controller="Home" asp-action="Index" class="create-task-btn-back">Back to Tasks</a>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,28 @@
+﻿@model TaskCategory
+
+<link rel="stylesheet" href="~/css/Category.css" />
+
+<div class="create-category-container">
+    <div class="form-card">
+        <div class="form-header">
+            <div class="form-header-icon">📁</div>
+            <h2>Create New Category</h2>
+        </div>
+
+        <div class="form-body">
+            <div asp-validation-summary="All" class="validation-summary"></div>
+
+            <form method="post" asp-controller="Category" asp-action="Create">
+                <div class="form-group">
+                    <label class="form-label" asp-for="@Model.Name">Category Name</label>
+                    <input asp-for="@Model.Name" class="form-input" placeholder="Enter category name..." />
+                    <span asp-validation-for="@Model.Name" class="validation-error"></span>
+                </div>
+
+                <button type="submit" class="btn-submit">Create Category</button>
+
+                <a asp-controller="Category" asp-action="Index" class="btn-back">Back to Categories</a>
+            </form>
+        </div>
+    </div>
+</div>

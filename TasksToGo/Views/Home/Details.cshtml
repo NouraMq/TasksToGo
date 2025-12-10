@@ -1,0 +1,88 @@
+﻿@model TodoTask
+
+<link rel="stylesheet" href="~/css/Home.css" />
+
+<div class="task-details-container">
+    <div class="task-details-card">
+        <div class="task-details-header">
+            <div class="task-details-header-icon">✅</div>
+            <h2>Task Details</h2>
+        </div>
+
+        <div class="task-details-body">
+            <div class="task-details-info-grid">
+                <div class="task-details-info-item">
+                    <div class="task-details-label info-icon-name">
+                        Task Name
+                    </div>
+                    <div class="task-details-value">
+                        @Model.Name
+                    </div>
+                </div>
+
+                <div class="task-details-info-item">
+                    <div class="task-details-label info-icon-description">
+                        Description
+                    </div>
+                    <div class="task-details-value task-details-description">
+                        @if (!string.IsNullOrEmpty(Model.Description))
+                        {
+                            @Model.Description
+                        }
+                        else
+                        {
+                            <span style="color: #999; font-style: italic;">No description provided</span>
+                        }
+                    </div>
+                </div>
+
+                <div class="task-details-info-item">
+                    <div class="task-details-label info-icon-deadline">
+                        Deadline
+                    </div>
+                    <div class="task-details-deadline">
+                        <span>@Model.Deadline.ToString("MMMM dd, yyyy")</span>
+                        <span style="color: #999;">at</span>
+                        <span>@Model.Deadline.ToString("hh:mm tt")</span>
+                    </div>
+                    @{
+                        var daysUntil = (Model.Deadline - DateTime.Now).Days;
+                        var urgencyClass = daysUntil < 0 ? "task-status-completed" : "task-status-pending";
+                        var urgencyText = daysUntil < 0 ? "Overdue" : daysUntil == 0 ? "Due Today" : $"{daysUntil} days remaining";
+                    }
+                    <span class="task-status-badge @urgencyClass">@urgencyText</span>
+                </div>
+
+                <div class="task-details-info-item">
+                    <div class="task-details-label info-icon-category">
+                        Category
+                    </div>
+                    @if (Model.taskCategory != null)
+                    {
+                        <span class="task-details-category-badge">
+                            @Model.taskCategory.Name
+                        </span>
+                    }
+                    else
+                    {
+                        <div class="task-details-value" style="color: #999; font-style: italic;">
+                            No category assigned
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="task-details-actions">
+                <a asp-controller="Home" asp-action="Index" class="task-details-btn task-details-btn-back">
+                    Back to Tasks
+                </a>
+                <a asp-controller="Home" asp-action="Update" asp-route-id="@Model.Id" class="task-details-btn task-details-btn-edit">
+                    Edit Task
+                </a>
+                <a asp-controller="Home" asp-action="Delete" asp-route-id="@Model.Id" class="task-details-btn task-details-btn-delete">
+                    Delete Task
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
